@@ -1,1 +1,1 @@
-"""AI Cloth CPU repair prototype."""
+"""node-houdini CPU repair prototype."""

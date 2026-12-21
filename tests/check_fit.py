@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parents[1]
 path = (
     Path(sys.argv[1]).resolve()
     if len(sys.argv) > 1
-    else root / "build/AI_Cloth_Fit_VOP.hda"
+    else root / "build/node-houdini_Fit_VOP.hda"
 )
 hou.hda.installFile(path.as_posix())
 obj = hou.node("/obj").createNode("geo")

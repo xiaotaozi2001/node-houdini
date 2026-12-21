@@ -48,7 +48,7 @@ def build(path):
     sub.layoutChildren()
     asset = sub.createDigitalAsset(
         name="aic::nedo_examples::0.1",
-        description="AI Cloth | NeDO GPU Examples",
+        description="node-houdini | NeDO GPU Examples",
         min_num_inputs=0,
         max_num_inputs=0,
         hda_file_name=path.as_posix(),
@@ -95,5 +95,5 @@ if __name__ == "__main__":
     build(
         Path(sys.argv[1]).resolve()
         if len(sys.argv) > 1
-        else ROOT / "build/AI_Cloth_NeDO_Examples_0_1.hda"
+        else ROOT / "build/node-houdini_NeDO_Examples_0_1.hda"
     )

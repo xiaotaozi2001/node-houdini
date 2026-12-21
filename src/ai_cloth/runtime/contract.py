@@ -67,11 +67,11 @@ def verify_bundle(root, *, workers_only=False, version=PACKAGE_VERSION):
     path = root / "manifest.json"
     if not path.is_file():
         raise ValueError(
-            "缺少安装清单。Install the extracted AI Cloth package, check AI_CLOTH_ROOT."
+            "缺少安装清单。Install the extracted node-houdini package, check AI_CLOTH_ROOT."
         )
     manifest = json.loads(path.read_text(encoding="utf8"))
     if not isinstance(manifest, dict) or not isinstance(manifest.get("files"), dict):
-        raise ValueError("Invalid AI Cloth manifest")
+        raise ValueError("Invalid node-houdini manifest")
     files = manifest.get("files", {})
     required = (
         "scripts/simulate_aligned.py",
@@ -86,7 +86,7 @@ def verify_bundle(root, *, workers_only=False, version=PACKAGE_VERSION):
         or manifest.get("version") != version
         or not all(k in files for k in required)
     ):
-        raise ValueError(f"安装清单版本或内容不符。Reinstall AI Cloth {version}.")
+        raise ValueError(f"安装清单版本或内容不符。Reinstall node-houdini {version}.")
     for name, expected in files.items():
         relative = Path(name)
         if relative.anchor or ".." in relative.parts or relative.as_posix() != name:
@@ -100,7 +100,7 @@ def verify_bundle(root, *, workers_only=False, version=PACKAGE_VERSION):
             or file_hash(item) != expected
         ):
             raise ValueError(
-                f"文件缺失或已改动。Re-extract AI Cloth {version} to recover {name}."
+                f"文件缺失或已改动。Re-extract node-houdini {version} to recover {name}."
             )
     return manifest
 
@@ -140,7 +140,7 @@ def worker_environment(cache):
         try:
             path.mkdir(parents=True, exist_ok=True)
             with tempfile.TemporaryFile(dir=path) as check:
-                check.write(b"AI Cloth")
+                check.write(b"node-houdini")
         except OSError as exc:
             raise ValueError(
                 f"缓存不可写。Choose a writable --cache directory for {path}."

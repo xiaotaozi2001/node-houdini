@@ -6,7 +6,7 @@ from pathlib import Path
 import hou
 
 assert not hou.isUIAvailable()
-default = Path(__file__).resolve().parents[1] / "build/AI_Cloth_Garments_M1.hip"
+default = Path(__file__).resolve().parents[1] / "build/node-houdini_Garments_M1.hip"
 parser = argparse.ArgumentParser()
 parser.add_argument("hip", type=Path, nargs="?", default=default)
 parser.add_argument(

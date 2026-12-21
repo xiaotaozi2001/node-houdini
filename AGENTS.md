@@ -1,6 +1,6 @@
-# AI Cloth 项目提交规范
+# node-houdini 项目提交规范
 
-本仓库公开发布。默认远端为 https://github.com/xiaotaozi2001/AI-Cloth.git，主分支为 main。仅在用户明确要求发布时推送，先核对远端与待提交清单，禁止强推。
+本仓库公开发布。默认远端为 https://github.com/xiaotaozi2001/node-houdini.git，主分支为 main。仅在用户明确要求发布时推送，先核对远端与待提交清单，禁止强推。
 
 ## 项目变量
 

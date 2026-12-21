@@ -1,1 +1,1 @@
-"""AI Cloth houdini."""
+"""node-houdini houdini."""

@@ -1,4 +1,4 @@
-"""Build AI Cloth Prepare as a standalone two-output SOP."""
+"""Build node-houdini Prepare as a standalone two-output SOP."""
 
 import sys
 from pathlib import Path
@@ -75,7 +75,7 @@ def build(path):
     result.setRenderFlag(True)
     asset = sub.createDigitalAsset(
         name="aic::cloth_prepare::0.1",
-        description="AI Cloth Prepare | Simulation Mesh",
+        description="node-houdini Prepare | Simulation Mesh",
         min_num_inputs=1,
         max_num_inputs=2,
         hda_file_name=path.as_posix(),
@@ -92,7 +92,7 @@ def build(path):
     definition.setExtraFileOption("PythonModule/IsPython", True)
     definition.addSection(
         "Help",
-        """= AI Cloth Prepare =
+        """= node-houdini Prepare =
 
 Input 1 supplies the original garment. An optional mesh on input 2 replaces
 the working surface only. Apply cleanup selections in order, from the
@@ -114,5 +114,5 @@ if __name__ == "__main__":
     build(
         Path(sys.argv[1]).resolve()
         if len(sys.argv) > 1
-        else ROOT / "build/AI_Cloth_Prepare_0_1.hda"
+        else ROOT / "build/node-houdini_Prepare_0_1.hda"
     )

@@ -13,7 +13,7 @@ parser.add_argument(
     "hip",
     type=Path,
     nargs="?",
-    default=Path(__file__).resolve().parents[1] / "build/AI_Cloth_Review_M3.hip",
+    default=Path(__file__).resolve().parents[1] / "build/node-houdini_Review_M3.hip",
 )
 args = parser.parse_args()
 hou.hipFile.load(args.hip.resolve().as_posix(), suppress_save_prompt=True)

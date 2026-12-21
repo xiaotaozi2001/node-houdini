@@ -1,1 +1,1 @@
-"""AI Cloth collision."""
+"""node-houdini collision."""

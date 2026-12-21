@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_examples import fixture
 
 assert not hou.isUIAvailable()
-default = Path(__file__).resolve().parents[1] / "build/AI_Cloth_NeDO_Examples_0_1.hda"
+default = Path(__file__).resolve().parents[1] / "build/node-houdini_NeDO_Examples_0_1.hda"
 asset = Path(sys.argv[1]) if len(sys.argv) > 1 else default
 hou.hda.installFile(asset.resolve().as_posix())
 obj = hou.node("/obj").createNode("geo")

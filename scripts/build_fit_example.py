@@ -110,11 +110,11 @@ if __name__ == "__main__":
     library = (
         Path(sys.argv[1]).resolve()
         if len(sys.argv) > 1
-        else ROOT / "build/AI_Cloth_Fit_VOP.hda"
+        else ROOT / "build/node-houdini_Fit_VOP.hda"
     )
     destination = (
         Path(sys.argv[2]).resolve()
         if len(sys.argv) > 2
-        else ROOT / "build/AI_Cloth_Fit_Demo.hip"
+        else ROOT / "build/node-houdini_Fit_Demo.hip"
     )
     build(library, destination)

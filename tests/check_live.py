@@ -11,7 +11,7 @@ assert not hou.isUIAvailable()
 root = Path(__file__).resolve().parents[1]
 lib = next(
     (Path(x) for x in sys.argv[1:] if not x.startswith("--")),
-    root / "build/AI_Cloth_Live_0_4.hda",
+    root / "build/node-houdini_Live_0_4.hda",
 )
 hou.hda.installFile(lib.resolve().as_posix())
 hou.setFps(30)

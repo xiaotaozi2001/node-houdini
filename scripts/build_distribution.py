@@ -28,7 +28,7 @@ from ai_cloth.runtime.installation import (
     check_runtime,
 )
 
-LIBRARY = "houdini/otls/AI_Cloth.hda"
+LIBRARY = "houdini/otls/node-houdini.hda"
 SAMPLES = {
     f"examples/{case}/{kind}.bgeo.sc"
     for case in ("two", "four")
@@ -85,7 +85,7 @@ def copy_runtime(destination):
     start = text.index("## Houdini 22 安装包")
     end = text.index("\n## ", start + 4)
     (destination / "START_HERE.md").write_text(
-        "# AI Cloth " + PACKAGE_VERSION + "\n\n" + text[start:end] + "\n",
+        "# node-houdini " + PACKAGE_VERSION + "\n\n" + text[start:end] + "\n",
         encoding="utf8",
     )
 
@@ -121,7 +121,7 @@ def collect_assets(source, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     records = {}
     for edition, selected in editions.items():
-        path = source / ("AI_Cloth_" + edition + ".hda")
+        path = source / ("node-houdini_" + edition + ".hda")
         available = {
             d.nodeTypeName(): d for d in hou.hda.definitionsInFile(path.as_posix())
         }
@@ -251,7 +251,7 @@ def build(folder, source, cache):
         library = staging / LIBRARY
         # Every HDA append may create an intermediate Houdini backup. Build
         # outside the payload, then copy only the verified final library.
-        compiled = Path(work) / "compiled/AI_Cloth.hda"
+        compiled = Path(work) / "compiled/node-houdini.hda"
         assets = collect_assets(source, compiled)
         library.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(compiled, library)
@@ -299,7 +299,7 @@ if __name__ == "__main__":
         "folder",
         type=Path,
         nargs="?",
-        default=ROOT / "build" / ("AI_Cloth_" + PACKAGE_VERSION),
+        default=ROOT / "build" / ("node-houdini_" + PACKAGE_VERSION),
     )
     parser.add_argument("--assets", type=Path, default=ROOT / "build")
     parser.add_argument("--cache", type=Path, default=ROOT / "build" / "runtime_cache")

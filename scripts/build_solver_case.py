@@ -119,14 +119,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", choices=[c for c in CLOTH_PRESETS if c != "sphere"])
     parser.add_argument(
-        "--hda", type=Path, default=ROOT / "build/AI_Cloth_Live_0_4.hda"
+        "--hda", type=Path, default=ROOT / "build/node-houdini_Live_0_4.hda"
     )
     parser.add_argument("--hip", type=Path)
     parser.add_argument("--frames", type=int)
     parser.add_argument("--no-bake", action="store_true")
     parser.add_argument("--warn-stretch", action="store_true")
     args = parser.parse_args()
-    dest = args.hip or ROOT / "build" / ("AI_Cloth_Live_" + args.case + ".hip")
+    dest = args.hip or ROOT / "build" / ("node-houdini_Live_" + args.case + ".hip")
     build(
         dest.resolve(),
         args.hda.resolve(),

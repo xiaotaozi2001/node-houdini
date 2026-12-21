@@ -1,1 +1,1 @@
-"""AI Cloth core."""
+"""node-houdini core."""

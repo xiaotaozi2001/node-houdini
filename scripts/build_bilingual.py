@@ -55,7 +55,7 @@ def localize(source, library, title, inputs, outputs, *, target_version=None):
     (base,) = hou.hda.definitionsInFile(source.as_posix())
     namespace, name, version = base.nodeTypeName().split("::")
     name = f"{namespace}::{name}_bilingual::{target_version or version}"
-    base.copyToHDAFile(library.as_posix(), name, "AI Cloth | " + title)
+    base.copyToHDAFile(library.as_posix(), name, "node-houdini | " + title)
     hou.hda.installFile(library.as_posix())
     definition = next(
         d
@@ -108,7 +108,7 @@ if __name__ == "__main__":
     parser.add_argument("path", type=Path, nargs="?")
     parser.add_argument("--aligned", action="store_true")
     args = parser.parse_args()
-    default = "AI_Cloth_Bilingual_0_3.hda" if args.aligned else "AI_Cloth_Bilingual.hda"
+    default = "node-houdini_Bilingual_0_3.hda" if args.aligned else "node-houdini_Bilingual.hda"
     build(
         args.path.resolve() if args.path else ROOT / "build" / default,
         aligned=args.aligned,

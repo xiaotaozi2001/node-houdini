@@ -256,10 +256,10 @@ def build(library, destination, gpu):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "hda", type=Path, nargs="?", default=ROOT / "build/AI_Cloth_Materials_M2.hda"
+        "hda", type=Path, nargs="?", default=ROOT / "build/node-houdini_Materials_M2.hda"
     )
     parser.add_argument(
-        "hip", type=Path, nargs="?", default=ROOT / "build/AI_Cloth_Materials_M2.hip"
+        "hip", type=Path, nargs="?", default=ROOT / "build/node-houdini_Materials_M2.hip"
     )
     parser.add_argument("--gpu", action="store_true")
     args = parser.parse_args()

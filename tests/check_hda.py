@@ -13,7 +13,7 @@ root = Path(__file__).resolve().parents[1]
 source = (
     Path(sys.argv[1])
     if len(sys.argv) > 1
-    else root / "build/AI_Cloth_Repair_v1_1_2.hda"
+    else root / "build/node-houdini_Repair_v1_1_2.hda"
 )
 hou.hda.installFile(source.resolve().as_posix())
 obj = hou.node("/obj").createNode("geo")

@@ -60,7 +60,7 @@ def unpack_garments(n):
         if prim.type() != hou.primType.PackedGeometry or not source.findPrimAttrib(
             "aic_stitches"
         ):
-            raise ValueError(f"{where} 请接 Pack 输出 Expected AI Cloth Pack")
+            raise ValueError(f"{where} 请接 Pack 输出 Expected node-houdini Pack")
         if prim.fullTransform() != hou.hmath.identityTransform():
             raise ValueError(f"{where} 请在打包前变换 Transform before Pack")
         g = prim.getEmbeddedGeometry()

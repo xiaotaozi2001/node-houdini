@@ -1,4 +1,4 @@
-"""Configure AI Cloth for Houdini 22 without modifying system environment variables."""
+"""Configure node-houdini for Houdini 22 without modifying system environment variables."""
 
 import argparse
 import json
@@ -103,4 +103,4 @@ if __name__ == "__main__":
     try:
         main()
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
-        sys.exit(f"AI Cloth | {exc}")
+        sys.exit(f"node-houdini | {exc}")

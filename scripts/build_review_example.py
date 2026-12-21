@@ -79,16 +79,16 @@ if __name__ == "__main__":
         "materials",
         type=Path,
         nargs="?",
-        default=ROOT / "build/AI_Cloth_Materials_M2.hda",
+        default=ROOT / "build/node-houdini_Materials_M2.hda",
     )
     p.add_argument(
-        "review", type=Path, nargs="?", default=ROOT / "build/AI_Cloth_Review_M3.hda"
+        "review", type=Path, nargs="?", default=ROOT / "build/node-houdini_Review_M3.hda"
     )
     p.add_argument(
         "destination",
         type=Path,
         nargs="?",
-        default=ROOT / "build/AI_Cloth_Review_M3.hip",
+        default=ROOT / "build/node-houdini_Review_M3.hip",
     )
     args = p.parse_args()
     build(args.materials.resolve(), args.review.resolve(), args.destination.resolve())

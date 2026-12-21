@@ -13,7 +13,7 @@ assert not hou.isUIAvailable()
 root = Path(__file__).resolve().parents[1]
 path = next(
     (Path(x) for x in sys.argv[1:] if not x.startswith("--")),
-    root / "build/AI_Cloth_Solver_0_2.hda",
+    root / "build/node-houdini_Solver_0_2.hda",
 )
 hou.hda.installFile(path.resolve().as_posix())
 parent = hou.node("/obj").createNode("geo")

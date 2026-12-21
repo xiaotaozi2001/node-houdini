@@ -1,4 +1,4 @@
-"""Versioned embedded position and velocity samples for AI Cloth Solver."""
+"""Versioned embedded position and velocity samples for node-houdini Solver."""
 
 import hashlib
 import json

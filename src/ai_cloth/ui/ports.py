@@ -1,4 +1,4 @@
-"""Build-time connector labels shared by AI Cloth assets."""
+"""Build-time connector labels shared by node-houdini assets."""
 
 import json
 

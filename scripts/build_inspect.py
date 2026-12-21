@@ -16,7 +16,7 @@ def build(path):
         "inspect_cache",
         "inspect_playback",
         "aic::cloth_inspect::0.1",
-        "AI Cloth Inspect | Contacts",
+        "node-houdini Inspect | Contacts",
         parameters,
     )
 
@@ -66,5 +66,5 @@ if __name__ == "__main__":
     build(
         Path(sys.argv[1]).resolve()
         if len(sys.argv) > 1
-        else ROOT / "build/AI_Cloth_Inspect_0_1.hda"
+        else ROOT / "build/node-houdini_Inspect_0_1.hda"
     )

@@ -10,7 +10,7 @@ import numpy as np
 assert not hou.isUIAvailable()
 root = Path(__file__).resolve().parents[1]
 path = (
-    Path(sys.argv[1]) if len(sys.argv) > 1 else root / "build/AI_Cloth_Prepare_0_1.hda"
+    Path(sys.argv[1]) if len(sys.argv) > 1 else root / "build/node-houdini_Prepare_0_1.hda"
 )
 hou.hda.installFile(path.resolve().as_posix())
 parent = hou.node("/obj").createNode("geo")

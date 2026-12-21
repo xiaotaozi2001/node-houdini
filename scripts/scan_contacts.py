@@ -1,4 +1,4 @@
-"""CPU worker for AI Cloth Inspect."""
+"""CPU worker for node-houdini Inspect."""
 
 import json, sys
 from pathlib import Path

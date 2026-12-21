@@ -74,7 +74,7 @@ def build(path):
     sub.layoutChildren()
     asset = sub.createDigitalAsset(
         name="aic::cloth_collider::0.1",
-        description="AI Cloth Collider | Settle",
+        description="node-houdini Collider | Settle",
         min_num_inputs=1,
         max_num_inputs=1,
         hda_file_name=path.as_posix(),
@@ -87,7 +87,7 @@ def build(path):
     definition.setExtraFileOption("PythonModule/IsPython", True)
     definition.addSection(
         "Help",
-        """= AI Cloth Collider =
+        """= node-houdini Collider =
 
 Connect the collision mesh in metres. Choose points in either group and
 offset them locally with Soft Transform. Empty groups are skipped.
@@ -109,5 +109,5 @@ if __name__ == "__main__":
     build(
         Path(sys.argv[1]).resolve()
         if len(sys.argv) > 1
-        else ROOT / "build/AI_Cloth_Collider_0_1.hda"
+        else ROOT / "build/node-houdini_Collider_0_1.hda"
     )

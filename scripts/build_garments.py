@@ -70,7 +70,7 @@ def build_part(path, kind, *, materials=False):
     main.setRenderFlag(True)
     asset = sub.createDigitalAsset(
         name=f"aic::cloth_{kind}::0.1",
-        description="AI Cloth | " + title,
+        description="node-houdini | " + title,
         hda_file_name=path.as_posix(),
         min_num_inputs=1,
         max_num_inputs=len(inputs),
@@ -88,7 +88,7 @@ def build_part(path, kind, *, materials=False):
     )
     definition.addSection(
         "Help",
-        f"""= AI Cloth {kind.title()} =
+        f"""= node-houdini {kind.title()} =
 
 {", ".join(inputs)} → {", ".join(outputs)}
 
@@ -140,5 +140,5 @@ if __name__ == "__main__":
     parser.add_argument("--materials", action="store_true")
     parser.add_argument("output", type=Path, nargs="?")
     args = parser.parse_args()
-    name = "AI_Cloth_Materials_M2.hda" if args.materials else "AI_Cloth_Garments_M1.hda"
+    name = "node-houdini_Materials_M2.hda" if args.materials else "node-houdini_Garments_M1.hda"
     build((args.output or ROOT / "build" / name).resolve(), materials=args.materials)

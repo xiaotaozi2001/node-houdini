@@ -35,7 +35,7 @@ def build(output):
     playback.parm("python").set((folder / "playback.py").read_text(encoding="utf8"))
     asset = sub.createDigitalAsset(
         name="aic::garment_repair::1.1.2",
-        description="AI Cloth Repair | Mesh",
+        description="node-houdini Repair | Mesh",
         min_num_inputs=2,
         max_num_inputs=2,
         hda_file_name=output.as_posix(),
@@ -52,5 +52,5 @@ if __name__ == "__main__":
     build(
         Path(sys.argv[1]).resolve()
         if len(sys.argv) > 1
-        else ROOT / "build/AI_Cloth_Repair_v1_1_2.hda"
+        else ROOT / "build/node-houdini_Repair_v1_1_2.hda"
     )

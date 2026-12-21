@@ -1,4 +1,4 @@
-"""Cook-time checks for the simulation branch of AI Cloth Prepare."""
+"""Cook-time checks for the simulation branch of node-houdini Prepare."""
 
 from itertools import pairwise
 

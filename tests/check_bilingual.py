@@ -13,7 +13,7 @@ from test_examples import fixture
 assert not hou.isUIAvailable()
 root = Path(__file__).resolve().parents[1]
 library = (
-    Path(sys.argv[1]) if len(sys.argv) > 1 else root / "build/AI_Cloth_Bilingual.hda"
+    Path(sys.argv[1]) if len(sys.argv) > 1 else root / "build/node-houdini_Bilingual.hda"
 )
 hou.hda.installFile(library.resolve().as_posix())
 obj = hou.node("/obj").createNode("geo", "BILINGUAL")

@@ -8,7 +8,7 @@ import numpy as np
 assert not hou.isUIAvailable()
 build = Path(__file__).resolve().parents[1] / "build"
 for asset in ("Prepare", "Collider", "Deform"):
-    hou.hda.installFile((build / f"AI_Cloth_{asset}_0_1.hda").as_posix())
+    hou.hda.installFile((build / f"node-houdini_{asset}_0_1.hda").as_posix())
 
 obj = hou.node("/obj").createNode("geo")
 hou.setFps(30)

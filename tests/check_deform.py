@@ -13,7 +13,7 @@ parser.add_argument("path", nargs="?", type=Path)
 parser.add_argument("--animation-mask", action="store_true")
 args = parser.parse_args()
 version = "0.2" if args.animation_mask else "0.1"
-path = args.path or root / f"build/AI_Cloth_Deform_{version.replace('.', '_')}.hda"
+path = args.path or root / f"build/node-houdini_Deform_{version.replace('.', '_')}.hda"
 hou.hda.installFile(path.resolve().as_posix())
 obj = hou.node("/obj").createNode("geo")
 source = obj.createNode("grid")

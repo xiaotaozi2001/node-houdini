@@ -26,7 +26,7 @@ def build(path):
     sub.layoutChildren()
     asset = sub.createDigitalAsset(
         name="aic::cloth_fit_vop::0.1",
-        description="AI Cloth | Fit VOP · 服装贴合",
+        description="node-houdini | Fit VOP · 服装贴合",
         min_num_inputs=2,
         max_num_inputs=2,
         hda_file_name=path.as_posix(),
@@ -40,7 +40,7 @@ def build(path):
     )
     definition.addSection(
         "Help",
-        """= AI Cloth Fit VOP =
+        """= node-houdini Fit VOP =
 
 接入手工处理后的衣服和法线朝外的碰撞体。单位为米，参数以毫米显示。
 进入 FIT_BY_SURFACE 可查看所有计算节点。最小外扩和最小间距修正取较大位移，
@@ -61,5 +61,5 @@ if __name__ == "__main__":
     build(
         Path(sys.argv[1]).resolve()
         if len(sys.argv) > 1
-        else ROOT / "build/AI_Cloth_Fit_VOP.hda"
+        else ROOT / "build/node-houdini_Fit_VOP.hda"
     )

@@ -126,7 +126,7 @@ def build(
         name=("aic::cloth_solver::0.5" if layered else "aic::cloth_solver::0.4")
         if live
         else ("aic::cloth_solver::0.3" if aligned else "aic::cloth_solver::0.2"),
-        description="AI Cloth Solver | NeDO GPU",
+        description="node-houdini Solver | NeDO GPU",
         min_num_inputs=1,
         max_num_inputs=4 if aligned else 3,
         hda_file_name=path.as_posix(),
@@ -146,7 +146,7 @@ def build(
         )
         definition.addSection(
             "Help",
-            """= AI Cloth Solver =
+            """= node-houdini Solver =
 
 Apply YAML Parameters loads settings from the selected NeDO example without
 loading any example geometry or changing the scene frame rate.
@@ -188,5 +188,5 @@ if __name__ == "__main__":
     build(
         Path(sys.argv[1]).resolve()
         if len(sys.argv) > 1
-        else ROOT / "build/AI_Cloth_Solver_0_2.hda"
+        else ROOT / "build/node-houdini_Solver_0_2.hda"
     )

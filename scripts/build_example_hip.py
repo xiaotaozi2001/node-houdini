@@ -88,10 +88,10 @@ if __name__ == "__main__":
     parser.add_argument("--case", choices=CASES, default="two-layers")
     args = parser.parse_args()
     name = (
-        "AI_Cloth_NeDO_GPU_Bilingual.hip" if args.bilingual else "AI_Cloth_NeDO_GPU.hip"
+        "node-houdini_NeDO_GPU_Bilingual.hip" if args.bilingual else "node-houdini_NeDO_GPU.hip"
     )
     library = (
-        "AI_Cloth_Bilingual.hda" if args.bilingual else "AI_Cloth_NeDO_Examples_0_1.hda"
+        "node-houdini_Bilingual.hda" if args.bilingual else "node-houdini_NeDO_Examples_0_1.hda"
     )
     hip = args.hip or ROOT / "build" / name
     hda = args.hda or ROOT / "build" / library

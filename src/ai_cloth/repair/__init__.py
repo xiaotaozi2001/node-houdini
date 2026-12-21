@@ -1,1 +1,1 @@
-"""AI Cloth repair."""
+"""node-houdini repair."""

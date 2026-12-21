@@ -23,7 +23,7 @@ def build(path):
             "contact_cache",
             "contact_playback",
             "aic::cloth_contact_repair::0.1",
-            "AI Cloth Contact Repair",
+            "node-houdini Contact Repair",
             parameters,
         )
         localize(
@@ -43,5 +43,5 @@ if __name__ == "__main__":
     build(
         Path(sys.argv[1]).resolve()
         if len(sys.argv) > 1
-        else ROOT / "build/AI_Cloth_Contact_Repair_Bilingual_0_1.hda"
+        else ROOT / "build/node-houdini_Contact_Repair_Bilingual_0_1.hda"
     )

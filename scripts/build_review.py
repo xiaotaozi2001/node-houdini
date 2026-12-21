@@ -35,7 +35,7 @@ def build(path, *, transfer=False, folds=False, contours=False):
             "contact_cache",
             "contact_playback",
             f"aic::cloth_contact_repair::{version}",
-            "AI Cloth Contact Repair",
+            "node-houdini Contact Repair",
             lambda: contact_parameters(
                 live=True,
                 layered=True,
@@ -59,7 +59,7 @@ def build(path, *, transfer=False, folds=False, contours=False):
                 "review_cache",
                 "review_playback",
                 "aic::cloth_inspect::0.2",
-                "AI Cloth Inspect",
+                "node-houdini Inspect",
                 review_parameters,
                 extra=("layer_data", "review_layout", "review_report"),
                 reference=True,
@@ -93,11 +93,11 @@ if __name__ == "__main__":
         "--contours", action="store_true", help="Only build Contact Repair 0.8"
     )
     args = parser.parse_args()
-    name = "AI_Cloth_Transfer_0_6.hda" if args.transfer else "AI_Cloth_Review_M3.hda"
+    name = "node-houdini_Transfer_0_6.hda" if args.transfer else "node-houdini_Review_M3.hda"
     if args.folds:
-        name = "AI_Cloth_Folds_0_7.hda"
+        name = "node-houdini_Folds_0_7.hda"
     if args.contours:
-        name = "AI_Cloth_Contours_0_8.hda"
+        name = "node-houdini_Contours_0_8.hda"
     build(
         (args.path or ROOT / "build" / name).resolve(),
         transfer=args.transfer,

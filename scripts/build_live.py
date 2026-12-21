@@ -53,7 +53,7 @@ def build(path, *, layered=False, assembly=False, materials=False):
             "aic::cloth_contact_repair::0.3"
             if layered
             else "aic::cloth_contact_repair::0.2",
-            "AI Cloth Contact Repair",
+            "node-houdini Contact Repair",
             lambda: parameters(live=True, layered=layered),
             extra=("live_contact", "layer_data") if layered else ("live_contact",),
         )
@@ -84,5 +84,5 @@ if __name__ == "__main__":
     parser.add_argument("--layers", action="store_true")
     parser.add_argument("output", nargs="?", type=Path)
     args = parser.parse_args()
-    default = "AI_Cloth_Layers_0_5.hda" if args.layers else "AI_Cloth_Live_0_4.hda"
+    default = "node-houdini_Layers_0_5.hda" if args.layers else "node-houdini_Live_0_4.hda"
     build((args.output or ROOT / "build" / default).resolve(), layered=args.layers)

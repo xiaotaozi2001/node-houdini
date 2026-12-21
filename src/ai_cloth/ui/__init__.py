@@ -1,1 +1,1 @@
-"""AI Cloth ui."""
+"""node-houdini ui."""

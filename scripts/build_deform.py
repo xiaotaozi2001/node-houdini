@@ -73,9 +73,9 @@ def build(path, *, animation_mask=False):
     sub.layoutChildren()
     asset = sub.createDigitalAsset(
         name="aic::cloth_deform::0.2" if animation_mask else "aic::cloth_deform::0.1",
-        description="AI Cloth Deform | Animation Mask"
+        description="node-houdini Deform | Animation Mask"
         if animation_mask
-        else "AI Cloth Deform | Transfer",
+        else "node-houdini Deform | Transfer",
         min_num_inputs=2,
         max_num_inputs=3,
         hda_file_name=path.as_posix(),
@@ -91,7 +91,7 @@ def build(path, *, animation_mask=False):
     definition.setExtraFileOption("PythonModule/IsPython", True)
     definition.addSection(
         "Help",
-        """= AI Cloth Deform =
+        """= node-houdini Deform =
 
 Connect the original garment to input 1 and the solved proxy to input 2.
 The node freezes both at Rest Frame and transfers animated motion from
@@ -123,5 +123,5 @@ if __name__ == "__main__":
     parser.add_argument("--animation-mask", action="store_true")
     args = parser.parse_args()
     version = "0_2" if args.animation_mask else "0_1"
-    path = args.output or ROOT / f"build/AI_Cloth_Deform_{version}.hda"
+    path = args.output or ROOT / f"build/node-houdini_Deform_{version}.hda"
     build(path.resolve(), animation_mask=args.animation_mask)

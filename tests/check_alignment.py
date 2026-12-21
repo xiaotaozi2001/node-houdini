@@ -12,7 +12,7 @@ root = Path(__file__).resolve().parents[1]
 lib = (
     Path(sys.argv[1])
     if len(sys.argv) > 1
-    else root / "build/AI_Cloth_Bilingual_0_3.hda"
+    else root / "build/node-houdini_Bilingual_0_3.hda"
 )
 hou.hda.installFile(lib.resolve().as_posix())
 hou.setFps(30)

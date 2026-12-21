@@ -1,6 +1,14 @@
-# AI Cloth
+# node-houdini
 
-Houdini 22 的实验性布料工具。各 SOP 均可独立使用，无需运行 MCP 服务。
+Houdini 22 的实验性布料工具。
+
+**旧版迁移**　原 AI Cloth 文件名和菜单名已停用。新工程按 Tab 搜索 `node-houdini`。旧工程若直接引用旧库路径，请先在副本中重新指定对应的同版本库。不要同时加载新旧同版本库。节点类型 `aic::`、`aic_pkg::` 和 `AI_CLOTH_*` 环境变量保持不变。
+
+**新工程**　优先选用 [Materials M2](hda/node-houdini_Materials_M2.hda)、[Review M3](hda/node-houdini_Review_M3.hda) 和 [Deform 0.2](hda/node-houdini_Deform_0_2.hda)。下文旧版 Solver 0.2–0.6、Garments M1、Deform 0.1、Inspect 0.1 与 Contact Repair 0.1 仅用于旧工程兼容和复现实例，新工程无需安装。
+
+## 功能与版本
+
+各 SOP 均可独立使用，无需运行 MCP 服务。
 
 - **NeDO GPU Examples 0.1** 调用 [NeDO 官方示例](https://github.com/zhojyu/nedo/tree/7fdfb8c074c44d8257089f992e37cb431ed58933/examples/configs)，在 Houdini 中回放缓存、对照两次求解并定位日志中的峰值。
 - **Prepare 0.1** 依次清理衣片、重新划分三角网格，保留原始服装供变形传递使用。
@@ -21,9 +29,9 @@ Houdini 22 的实验性布料工具。各 SOP 均可独立使用，无需运行 
 
 在 Houdini 22 的 **Install Asset Library** 中按需加载 [hda 目录](hda/) 下的库。下文构建命令使用的 `build/` 是本地输出目录，已有同名 HDA 时可以跳过相应构建步骤。
 
-- 多层解算选 [Materials M2](hda/AI_Cloth_Materials_M2.hda)，含 Solver 0.7。原衣回传可用 [Deform 0.2](hda/AI_Cloth_Deform_0_2.hda)，检查和返修可用 [Review M3](hda/AI_Cloth_Review_M3.hda)。
+- 多层解算选 [Materials M2](hda/node-houdini_Materials_M2.hda)，含 Solver 0.7。原衣回传可用 [Deform 0.2](hda/node-houdini_Deform_0_2.hda)，检查和返修可用 [Review M3](hda/node-houdini_Review_M3.hda)。
 - 外部解算需要另配 NeDO、权重及 Python 环境。将 `AI_CLOTH_ROOT` 指向仓库根目录，`AI_CLOTH_GPU_PYTHON` 指向 GPU 环境的 Python。旧版 CPU Repair 使用 `AI_CLOTH_PYTHON`。
-- [安装版库](hda/package/AI_Cloth.hda) 含 Solver 0.8，依赖完整安装包的脚本和清单。可按下文构建安装包，已有预构建库时直接运行 `hython scripts/build_distribution.py build/release/AI_Cloth_0.4.1 --assets hda`。构建器会重新组装安装版库。
+- [安装版库](hda/package/node-houdini.hda) 含 Solver 0.8，依赖完整安装包的脚本和清单。可按下文构建安装包，已有预构建库时直接运行 `hython scripts/build_distribution.py build/release/node-houdini_0.4.1 --assets hda`。构建器会重新组装安装版库。
 
 ## Houdini 22 安装包
 
@@ -38,7 +46,7 @@ hython scripts/create_cloth_examples.py two.hip
 hython scripts/create_cloth_examples.py four.hip --case four
 ```
 
-每条 hython 命令使用新进程。重启 Houdini 后进入几何网络，按 Tab 搜索 AI Cloth，选择 Solver 0.8 和带 [Package] 的节点。安装版复用的节点使用独立的 `aic_pkg` 命名空间，以免覆盖旧 HIP 内嵌定义。缓存可直接拖动播放。不需要 GPU、MCP 或开发目录。此模式下点击 Solver 0.8 的检查运行环境会提示配置方法。保留解压目录，示例使用已安装的 HDA。已有的内嵌旧版场景请另存副本后再迁移。
+每条 hython 命令使用新进程。重启 Houdini 后进入几何网络，按 Tab 搜索 node-houdini，选择 Solver 0.8 和带 [Package] 的节点。安装版复用的节点使用独立的 `aic_pkg` 命名空间，以免覆盖旧 HIP 内嵌定义。缓存可直接拖动播放。不需要 GPU、MCP 或开发目录。此模式下点击 Solver 0.8 的检查运行环境会提示配置方法。保留解压目录，示例使用已安装的 HDA。已有的内嵌旧版场景请另存副本后再迁移。
 
 ### 配置计算环境
 
@@ -100,14 +108,14 @@ hython scripts/accept_package.py acceptance --gpu-python "外部环境的 python
 开发环境需有上文的 GPU 依赖、`AI_CLOTH_GPU_PYTHON` 和指定版本的 NeDO。通过 `AI_CLOTH_NEDO` 指向上游，或放在项目的 third_party/nedo。请使用尚未占用的构建目录。安装包构建会真实执行短接触测试、双衣物和四件衣物 GPU 烘焙、修复和复查。仅在全部成功后生成目录与同名 ZIP。
 
 ```powershell
-hython scripts/build_bilingual.py --aligned build/package_sources/AI_Cloth_Bilingual_0_3.hda
-hython scripts/build_fit.py build/package_sources/AI_Cloth_Fit_VOP.hda
-hython scripts/build_garments.py build/package_sources/AI_Cloth_Garments_M1.hda
-hython scripts/build_garments.py --materials build/package_sources/AI_Cloth_Materials_M2.hda
-hython scripts/build_review.py build/package_sources/AI_Cloth_Review_M3.hda
-hython scripts/build_review.py --transfer build/package_sources/AI_Cloth_Transfer_0_6.hda
-hython scripts/build_review.py --folds build/package_sources/AI_Cloth_Folds_0_7.hda
-hython scripts/build_distribution.py build/release/AI_Cloth_0.4.1 --assets build/package_sources
+hython scripts/build_bilingual.py --aligned build/package_sources/node-houdini_Bilingual_0_3.hda
+hython scripts/build_fit.py build/package_sources/node-houdini_Fit_VOP.hda
+hython scripts/build_garments.py build/package_sources/node-houdini_Garments_M1.hda
+hython scripts/build_garments.py --materials build/package_sources/node-houdini_Materials_M2.hda
+hython scripts/build_review.py build/package_sources/node-houdini_Review_M3.hda
+hython scripts/build_review.py --transfer build/package_sources/node-houdini_Transfer_0_6.hda
+hython scripts/build_review.py --folds build/package_sources/node-houdini_Folds_0_7.hda
+hython scripts/build_distribution.py build/release/node-houdini_0.4.1 --assets build/package_sources
 ```
 
 本地包只选用材质、衣物、返修、准备及回传节点所需定义。Solver 0.8 从当前源码单独构建。公开仓库仅收录经过审核的 HDA。请勿提交本地 HIP、安装包、机器配置、外部依赖或测试日志。
@@ -124,8 +132,8 @@ hython tests/check_bilingual.py
 hython scripts/build_example_hip.py --bilingual
 ```
 
-- 直接打开 `build/AI_Cloth_NeDO_GPU_Bilingual.hip`，进入 `/obj/NEDO_GPU/NEDO_EXAMPLES` 切换语言。工程内嵌双语案例节点，继续读取 `NeDO_Official` 和 `NeDO_GPU_Repeat`。缓存和 GPU 环境的准备方法见下文。
-- 在其他工程中用 Install Asset Library 加载 `build/AI_Cloth_Bilingual.hda`，按 Tab 搜索 `AI Cloth`，选择名称带中文的节点。双语类型在原类型名后加 `_bilingual`，不会替换原有英文节点。
+- 直接打开 `build/node-houdini_NeDO_GPU_Bilingual.hip`，进入 `/obj/NEDO_GPU/NEDO_EXAMPLES` 切换语言。工程内嵌双语案例节点，继续读取 `NeDO_Official` 和 `NeDO_GPU_Repeat`。缓存和 GPU 环境的准备方法见下文。
+- 在其他工程中用 Install Asset Library 加载 `build/node-houdini_Bilingual.hda`，按 Tab 搜索 `node-houdini`，选择名称带中文的节点。双语类型在原类型名后加 `_bilingual`，不会替换原有英文节点。
 - 在 Python 中设置语言后要触发菜单回调。例如 `node.parm("language").set(1)` 后调用 `node.parm("language").pressButton()`。0 为简体中文，1 为 English。
 
 ## 接入原生 Vellum
@@ -142,7 +150,7 @@ hython tests/check_deform.py
 hython tests/check_vellum.py
 ```
 
-在 Houdini 的 Install Asset Library 加载 `build/AI_Cloth_Prepare_0_1.hda`、`build/AI_Cloth_Collider_0_1.hda`、`build/AI_Cloth_Deform_0_1.hda`。几何使用同一空间和米制单位。
+在 Houdini 的 Install Asset Library 加载 `build/node-houdini_Prepare_0_1.hda`、`build/node-houdini_Collider_0_1.hda`、`build/node-houdini_Deform_0_1.hda`。几何使用同一空间和米制单位。
 
 | 节点 | 输入 | 输出 |
 | --- | --- | --- |
@@ -151,7 +159,7 @@ hython tests/check_vellum.py
 | `aic::cloth_deform::0.1` | 1 原始服装，2 解算后的代理，3 可选独立动画代理 | 1 变形后的服装 |
 | `aic::cloth_deform::0.2` | 1 原始动画服装，2 解算后的代理，3 可选独立动画代理 | 1 按参考帧权重保留部分原动画的服装 |
 
-需要保留袖口等非解算区域时，运行 `hython scripts/build_deform.py --animation-mask` 单独构建 0.2，用 `hython tests/check_deform.py --animation-mask` 检查，并安装 `build/AI_Cloth_Deform_0_2.hda`。旧版定义保持独立。
+需要保留袖口等非解算区域时，运行 `hython scripts/build_deform.py --animation-mask` 单独构建 0.2，用 `hython tests/check_deform.py --animation-mask` 检查，并安装 `build/node-houdini_Deform_0_2.hda`。旧版定义保持独立。
 
 先在参考帧原衣服上画浮点属性，例如 `animweight`，用对应分组在**解算代理**上删掉非解算区域，再处理交界处的动画约束。将完整的原动画接回传节点第一口，填写「保留动画权重」。权重 1 完整保留当前原动画位置，0 使用 Point Deform 结果，中间值用于过渡。留空沿用全件回传。启用权重时原衣服须保持三角面或四边面、点序和连接关系稳定，权重取自参考帧。遮罩只改变回传位置，不能代替上游删面。后续修形也应保护该区域，最后重算法线和速度。
 
@@ -186,7 +194,7 @@ hython tests/check_hda.py
 
 ## Repair 使用
 
-1. 在同一环境中启动 Houdini，使用 Install Asset Library 加载 build/AI_Cloth_Repair_v1_1_2.hda。创建 AI Cloth Repair | Mesh（类型 aic::garment_repair::1.1.2）。若没有继承环境变量，将 External Python 指向外部环境的 Python，将 Worker Script 指向 scripts/solve.py。1.1.2 修正了从多输出节点读取碰撞体时的端口选择。从 1.0 或 1.1 迁移时保留旧节点，在新节点连接相同输入并重新烘焙。
+1. 在同一环境中启动 Houdini，使用 Install Asset Library 加载 build/node-houdini_Repair_v1_1_2.hda。创建 node-houdini Repair | Mesh（类型 aic::garment_repair::1.1.2）。若没有继承环境变量，将 External Python 指向外部环境的 Python，将 Worker Script 指向 scripts/solve.py。1.1.2 修正了从多输出节点读取碰撞体时的端口选择。从 1.0 或 1.1 迁移时保留旧节点，在新节点连接相同输入并重新烘焙。
 2. 第一口接布料，第二口接封闭的碰撞体。可接入多个彼此分离的封闭网格，每个网格内部的面朝向须一致。工具会按首帧分别校正各网格的整体朝向。两路均需固定拓扑、相同空间和米制单位。使用已解包的三角形或凸四边形。
 3. 设置首尾帧、接触间距、采样密度和可选位移上限。上限单位为毫米，0 表示关闭。可用首帧浮点点属性遮罩锁定局部，零表示保护。点击 Bake Repair。
 4. 对照 hits_before、hits_after、repair_mm、gap_after_mm 和 new_self_hits 检查输出。最小顶点间距为正时，三角面仍可能穿插。unresolved_samples 为整段未解决的采样数。
@@ -232,7 +240,7 @@ hython tests/check_examples.py
 hython scripts/build_example_hip.py
 ```
 
-1. 打开 `build/AI_Cloth_NeDO_GPU.hip`，选中 `/obj/NEDO_GPU/NEDO_EXAMPLES`。节点类型为 `aic::nedo_examples::0.1`，无需输入。工程内嵌 HDA，缓存另存于 `build/NeDO_Official`。已有缓存时可离线回放。单独安装节点可使用 `build/AI_Cloth_NeDO_Examples_0_1.hda`。
+1. 打开 `build/node-houdini_NeDO_GPU.hip`，选中 `/obj/NEDO_GPU/NEDO_EXAMPLES`。节点类型为 `aic::nedo_examples::0.1`，无需输入。工程内嵌 HDA，缓存另存于 `build/NeDO_Official`。已有缓存时可离线回放。单独安装节点可使用 `build/node-houdini_NeDO_Examples_0_1.hda`。
 2. 在 **NeDO Example** 选择案例，按 **Match Scene FPS and Range** 设置整个工程的帧率、播放范围和起始帧。未点击时保持现有时间轴，按秒读取缓存。原始时间之间采用线性插值，区间外保持首尾姿态。输出依次为组合预览、模拟网格和碰撞体。无碰撞体时第三口为空。体积案例的模拟网格还保留内部点。
 3. **Run NeDO GPU** 调用外部 GPU 进程。首次成功校验后建立基准，后续结果写入 `runs/<案例>/<编号>`，成功后自动切换。**Use Baseline Cache** 切回基准。普通回放不会启动求解。项目自有角色请使用下节的 Solver。
 4. **Check Rollout** 检查结果、时间序列、点位、三角面及日志。**Jump to Peak Stretch** 和 **Jump to Peak Body Depth** 跳到日志中的最大边长比和最大正碰撞深度时刻。检查时刻可能落在两个保存时刻之间，此时 `nedo_interpolated` 为 1。日志只覆盖部分时刻，未记录正深度也无法排除穿插或自交。
@@ -248,7 +256,7 @@ hython tests/check_fit.py
 hython scripts/build_fit_example.py
 ```
 
-可直接打开 `build/AI_Cloth_Fit_Demo.hip`，在 `/obj/FIT_VOP_DEMO` 查看左右对照。示例内嵌了资产。在其他场景中安装 `build/AI_Cloth_Fit_VOP.hda`，按 Tab 搜索 **AI Cloth Fit VOP**。
+可直接打开 `build/node-houdini_Fit_Demo.hip`，在 `/obj/FIT_VOP_DEMO` 查看左右对照。示例内嵌了资产。在其他场景中安装 `build/node-houdini_Fit_VOP.hda`，按 Tab 搜索 **node-houdini Fit VOP**。
 
 1. 将手工编辑后的多边形衣服接第一口，法线朝外的多边形碰撞体接第二口。先 Unpack 打包几何。场景单位为米，控件单位为毫米。
 2. 先调 **最小间距**。**最小外扩** 会连同已满足间距的点一起向外推。**位移上限** 限制单次调整量。可用 **处理点组** 局部控制。如果移动方向反了，先检查碰撞体朝向。
@@ -262,11 +270,11 @@ hython scripts/build_fit_example.py
 
 ```powershell
 hython scripts/build_review.py --contours
-hython tests/check_folds.py build/AI_Cloth_Contours_0_8.hda
+hython tests/check_folds.py build/node-houdini_Contours_0_8.hda
 python -m unittest discover -s tests -p test_contours.py
 ```
 
-可在第二条命令末尾追加已烘焙的四件合成示例 `build/AI_Cloth_Review_M3.hip`。测试会核对原有解算、追加返修并独立复查。第三条命令需要安装 NumPy、SciPy 和带 CGAL 的 libigl。
+可在第二条命令末尾追加已烘焙的四件合成示例 `build/node-houdini_Review_M3.hip`。测试会核对原有解算、追加返修并独立复查。第三条命令需要安装 NumPy、SciPy 和带 CGAL 的 libigl。
 
 1. 第 1 口接原始待修动画，第 2 口接闭合人体。与已有返修节点并联，使用相同的时间范围、衣物名称、保护区和总位移上限。串接时每个节点都以自己的输入作为位移基准。
 2. **相交线修复位移** 默认 0。指定单件衣物后可先试 1 毫米。此值限制在 0.7 处理基础上允许追加的位移，仍遵守相对第 1 口的总上限及点遮罩。算法尝试缩短相交线，并检查三角面朝向、投影面积和全网格接触。部分退化或共面接触没有可用的收缩方向。
@@ -280,10 +288,10 @@ Contact Repair 0.7 与旧类型并存，独立构建只生成返修节点。成�
 
 ```powershell
 hython scripts/build_review.py --folds
-hython tests/check_folds.py build/AI_Cloth_Folds_0_7.hda
+hython tests/check_folds.py build/node-houdini_Folds_0_7.hda
 ```
 
-已有四件合成 GPU 示例时，可在测试命令末尾追加 `build/AI_Cloth_Review_M3.hip`。测试会在独立进程内对该示例重新返修和复查，不保存改动。
+已有四件合成 GPU 示例时，可在测试命令末尾追加 `build/node-houdini_Review_M3.hip`。测试会在独立进程内对该示例重新返修和复查，不保存改动。
 
 1. 第 1 口接多层衣物，第 2 口接同一时刻的闭合人体。指定可修衣物与点遮罩，检查 pin 和 attach。先在副本中试烘焙。若上游已处理层间问题，可将回传修形半径设为 0，关闭按首帧分层和松弛自交褶皱，再按需启用新选项。原有的人体接触检查仍然生效。
 2. **层内局部位移** 限制同一连通块内的局部调整，填 0 关闭。**分离独立衣片** 单独控制同层较小衣片的移动，仅在指定衣物后可用，跳过含保护点的衣片。两项及回传修形共用相对输入的总位移上限，遮罩会缩小每点预算。
@@ -296,10 +304,10 @@ Contact Repair 0.6 可单独构建，与 0.5 并存。回传修形使用外部 P
 
 ```powershell
 hython scripts/build_review.py --transfer
-hython tests/check_transfer.py build/AI_Cloth_Transfer_0_6.hda
+hython tests/check_transfer.py build/node-houdini_Transfer_0_6.hda
 ```
 
-已有下节的四件合成 GPU 示例时，可在测试命令末尾追加 `build/AI_Cloth_Review_M3.hip`。测试会在独立进程里给外套局部施加形变，校验修形效果及固定区、UV 和路径。不会保存测试中的改动。
+已有下节的四件合成 GPU 示例时，可在测试命令末尾追加 `build/node-houdini_Review_M3.hip`。测试会在独立进程里给外套局部施加形变，校验修形效果及固定区、UV 和路径。不会保存测试中的改动。
 
 1. 从 Point Deform 或手工修形结果另接一条支路。第 1 口接合并后的多层原网格，第 2 口接同时刻的闭合人体。检查面上的衣物标识和层属性。若代理与原网格的点数不同，请在原网格上重新确认 `pin`、`attach` 和遮罩。节点不会猜测代理点号的对应关系。
 2. 在 **允许返修的衣物** 指定一个完整名称。仅允许一个可移动层。开启 **按首帧相对位置分离衣层**，关闭 **松弛自交褶皱**。选择内外关系清晰的首个采样。碰到参考面两侧都有接触点的情况会跳过该层的方向估计。
@@ -313,13 +321,13 @@ hython tests/check_transfer.py build/AI_Cloth_Transfer_0_6.hda
 
 ```powershell
 hython scripts/build_review.py
-hython tests/check_review.py build/AI_Cloth_Review_M3.hda
-hython tests/check_delivery.py build/AI_Cloth_Review_M3.hda
+hython tests/check_review.py build/node-houdini_Review_M3.hda
+hython tests/check_delivery.py build/node-houdini_Review_M3.hda
 hython scripts/build_review_example.py
 hython tests/check_review_hip.py
 ```
 
-打开 `build/AI_Cloth_Review_M3.hip`，进入 `/obj/MATERIALS`。示例对四件衣物联合解算，`REPAIR` 仅允许调整外套。可在 `MANUAL_EDIT` 做手工修形。改完后在 `FINAL_REVIEW` 先点击 **扫描范围**，再点击 **核验交付采样**。普通回放和切换语言不启动外部检测。
+打开 `build/node-houdini_Review_M3.hip`，进入 `/obj/MATERIALS`。示例对四件衣物联合解算，`REPAIR` 仅允许调整外套。可在 `MANUAL_EDIT` 做手工修形。改完后在 `FINAL_REVIEW` 先点击 **扫描范围**，再点击 **核验交付采样**。普通回放和切换语言不启动外部检测。
 
 | 节点 | 输入 | 操作 |
 | --- | --- | --- |
@@ -334,8 +342,8 @@ hython tests/check_review_hip.py
 **BGEO 回读** 仅接受复查环节为最终手工修形且核验通过的输出。第一条命令向全新目录写入按采样序号排列的序列和时间清单并回读，第二条在新进程复核。脚本比对帧率、采样范围、拓扑、位置、面路径和点或顶点 UV。有扣件时改用 `--fastener-group 组名` 指定已解包的扣件面组，可重复指定。当前未验证 Alembic 往返或打包扣件。
 
 ```powershell
-hython scripts/verify_delivery.py build/AI_Cloth_Review_M3.hip /obj/MATERIALS/FINAL_REVIEW build/review_samples --no-fasteners --write
-hython scripts/verify_delivery.py build/AI_Cloth_Review_M3.hip /obj/MATERIALS/FINAL_REVIEW build/review_samples --no-fasteners
+hython scripts/verify_delivery.py build/node-houdini_Review_M3.hip /obj/MATERIALS/FINAL_REVIEW build/review_samples --no-fasteners --write
+hython scripts/verify_delivery.py build/node-houdini_Review_M3.hip /obj/MATERIALS/FINAL_REVIEW build/review_samples --no-fasteners
 ```
 
 ## 逐件材质 · Solver 0.7
@@ -346,16 +354,16 @@ hython scripts/verify_delivery.py build/AI_Cloth_Review_M3.hip /obj/MATERIALS/FI
 $env:AI_CLOTH_ROOT = (Get-Location).Path
 $env:AI_CLOTH_GPU_PYTHON = (Get-Command python).Source
 hython scripts/build_garments.py --materials
-hython tests/check_materials.py build/AI_Cloth_Materials_M2.hda --gpu --report build/M2_Panels.json
+hython tests/check_materials.py build/node-houdini_Materials_M2.hda --gpu --report build/M2_Panels.json
 hython scripts/build_material_example.py --gpu
 hython tests/check_material_hip.py --gpu --report build/M2_Outfit.json
 ```
 
 最后一条命令在内存中对四件衣物分别做单独烘焙，与 HIP 内的联合接触能量对照。省略最后一条的 `--gpu --report build/M2_Outfit.json` 可以离线检查已烘焙 HIP。构建脚本接受自选输出路径，示例脚本依次接收 HDA 和 HIP 路径。
 
-**打开示例。** 进入 `build/AI_Cloth_Materials_M2.hip` 的 `/obj/MATERIALS`。四条支路是合成的简化裤子、衬衫、外套和围巾。用 `PREVIEW_PIECE` 的 1 至 4 预览单件，切回 0 联合解算。在 `FABRIC_*` 上编辑材质，点击 `SOLVE` 的 **检查换模输入** 核对每件的有效参数，最后在 `REPAIR` 点击 **烘焙修复**。若对单件执行烘焙，该节点会替换自己的上一次成功缓存。
+**打开示例。** 进入 `build/node-houdini_Materials_M2.hip` 的 `/obj/MATERIALS`。四条支路是合成的简化裤子、衬衫、外套和围巾。用 `PREVIEW_PIECE` 的 1 至 4 预览单件，切回 0 联合解算。在 `FABRIC_*` 上编辑材质，点击 `SOLVE` 的 **检查换模输入** 核对每件的有效参数，最后在 `REPAIR` 点击 **烘焙修复**。若对单件执行烘焙，该节点会替换自己的上一次成功缓存。
 
-**接入自己的衣服。** 安装 `build/AI_Cloth_Materials_M2.hda`。沿用下节端口接法，三种衣物节点均选择 `::0.2`，联合 Solver 选 `::0.7`，Contact Repair 仍用 `::0.4`。同一组包使用相同版本。新 Solver 也接受旧 Unpack 输出和普通直连网格，这两种输入仍沿用全局材质。请在场景副本中迁移，旧版 Solver 无法读取新版包。
+**接入自己的衣服。** 安装 `build/node-houdini_Materials_M2.hda`。沿用下节端口接法，三种衣物节点均选择 `::0.2`，联合 Solver 选 `::0.7`，Contact Repair 仍用 `::0.4`。同一组包使用相同版本。新 Solver 也接受旧 Unpack 输出和普通直连网格，这两种输入仍沿用全局材质。请在场景副本中迁移，旧版 Solver 无法读取新版包。
 
 | 参数 | 作用范围 | 操作及模型读回 |
 | --- | --- | --- |
@@ -374,12 +382,12 @@ hython tests/check_material_hip.py --gpu --report build/M2_Outfit.json
 $env:AI_CLOTH_ROOT = (Get-Location).Path
 $env:AI_CLOTH_GPU_PYTHON = (Get-Command python).Source
 hython scripts/build_garments.py
-hython tests/check_garments.py build/AI_Cloth_Garments_M1.hda --gpu
+hython tests/check_garments.py build/node-houdini_Garments_M1.hda --gpu
 hython scripts/build_garment_example.py --gpu
 hython tests/check_garment_hip.py --verify
 ```
 
-省略 `--gpu` 可只做预览测试或生成未烘焙示例。最后一条回放检查需要已烘焙的 HIP，离线回放检查可省略 `--verify`。打开 `build/AI_Cloth_Garments_M1.hip`，进入 `/obj/JOINT_CLOTH`。示例内嵌五个双语定义。其他工程可单独安装 `build/AI_Cloth_Garments_M1.hda`。重算时请从已设置环境变量的终端启动 Houdini，或在 Solver 与 Contact Repair 各自的运行环境中指定 GPU Python 和对应脚本。
+省略 `--gpu` 可只做预览测试或生成未烘焙示例。最后一条回放检查需要已烘焙的 HIP，离线回放检查可省略 `--verify`。打开 `build/node-houdini_Garments_M1.hip`，进入 `/obj/JOINT_CLOTH`。示例内嵌五个双语定义。其他工程可单独安装 `build/node-houdini_Garments_M1.hda`。重算时请从已设置环境变量的终端启动 Houdini，或在 Solver 与 Contact Repair 各自的运行环境中指定 GPU Python 和对应脚本。
 
 | 节点 | 输入口 | 输出口 |
 | --- | --- | --- |
@@ -406,7 +414,7 @@ hython scripts/build_live.py --layers
 hython tests/check_layers.py --gpu
 ```
 
-安装 `build/AI_Cloth_Layers_0_5.hda`。使用 `aic::cloth_solver_bilingual::0.5` 和 `aic::cloth_contact_repair_bilingual::0.3`。模型直接接入 SOP，两个节点均保留中英文切换。旧资产保持原版本。
+安装 `build/node-houdini_Layers_0_5.hda`。使用 `aic::cloth_solver_bilingual::0.5` 和 `aic::cloth_contact_repair_bilingual::0.3`。模型直接接入 SOP，两个节点均保留中英文切换。旧资产保持原版本。
 
 1. **准备衣服**。使用米为单位，衣服在首帧穿好。把多件衣服 Merge 后接入 Solver 第一口，或直接接一个包含多件衣服的模型。支持 PolySoup 自动转换，打包的 Alembic 先 Unpack。使用三角形或凸四边形，删除孤立点，层间不共用点。人体接第二口，需闭合且面朝向一致。只解算布料时可省略人体。
 2. **指定层**。默认选择 **自有模型**。例如在三个 Primitive Wrangle 中分别写 `i@layer = 0;`、`i@layer = 1;`、`i@layer = 2;`，依次表示裤子、衬衫、外套。分开的外套前片、后片和袖子都标为 2。每件衣服在 Merge 前统一属性级别和类型。布料的 `component_id` 仍用于区分缝合衣片。
@@ -439,7 +447,7 @@ hython scripts/build_live.py
 hython tests/check_live.py --gpu
 ```
 
-安装 `build/AI_Cloth_Live_0_4.hda`。新建 `aic::cloth_solver_bilingual::0.4` 和 `aic::cloth_contact_repair_bilingual::0.2`，将 Solver 的两个输出按顺序直接连接到 Contact Repair 的两个输入。
+安装 `build/node-houdini_Live_0_4.hda`。新建 `aic::cloth_solver_bilingual::0.4` 和 `aic::cloth_contact_repair_bilingual::0.2`，将 Solver 的两个输出按顺序直接连接到 Contact Repair 的两个输入。
 
 1. 将新衣服接到 **IN_CLOTH** 上方，将配套的闭合人体或人体动画接到 **IN_BODY** 上方。两个 Null 分别连接 Solver 输入 1 和 2。File、Alembic 和 Object Merge 均可作为上游。先解包并转换为三角面或凸四边形。人体动画应保留完整网格和点序，Scatter 点云不能作为碰撞体。
 2. 衣服和人体需要在首帧对齐且无初始穿插。自有模型可关闭强制读取 rest，缺少 rest 时使用首帧位置。换拓扑后重新指定 pin 或 attach。使用自动附着时删除旧人体的 attach_tri、attach_bary、attach_offset 和 attach_order。旧模型的缝合线、替代碰撞面和固定点号不可直接沿用。不需要时断开输入 3、4，关闭衣片对齐、替代碰撞面，关闭未使用的附着刚度。
@@ -456,10 +464,10 @@ $env:AI_CLOTH_ROOT = (Get-Location).Path
 $env:AI_CLOTH_GPU_PYTHON = (Get-Command python).Source
 hython scripts/build_bilingual.py --aligned
 hython tests/check_alignment.py
-hython tests/check_bilingual.py build/AI_Cloth_Bilingual_0_3.hda
+hython tests/check_bilingual.py build/node-houdini_Bilingual_0_3.hda
 ```
 
-安装 `build/AI_Cloth_Bilingual_0_3.hda`，创建 `aic::cloth_solver_bilingual::0.3`。在运行环境中指定 GPU Python 和 `scripts/simulate_aligned.py`。使用米制、Y 轴向上、固定点序和拓扑，初始布料需无穿插与自交。
+安装 `build/node-houdini_Bilingual_0_3.hda`，创建 `aic::cloth_solver_bilingual::0.3`。在运行环境中指定 GPU Python 和 `scripts/simulate_aligned.py`。使用米制、Y 轴向上、固定点序和拓扑，初始布料需无穿插与自交。
 
 | 输入口 | 内容 |
 | --- | --- |
@@ -482,7 +490,7 @@ hython scripts/build_solver_case.py jump
 hython scripts/build_solver_case.py rumba --warn-stretch --hip build/rumba_diagnostic.hip
 ```
 
-打开 `build/AI_Cloth_Live_jump.hip`，进入 `/obj/AI_CLOTH/SOLVER`。工程内嵌节点定义。保留外部 NPZ 文件供上游读取，或将自己的 SOP 接入 IN_CLOTH 与 IN_BODY。人体拓扑和逐帧点位均来自同一个读取节点。用 `--frames 30` 缩短测试，或用 `--no-bake` 仅生成接线。已有文件不会被覆盖，可用 `--hip` 指定新路径。工程、官方数据和缓存仅在本机使用。
+打开 `build/node-houdini_Live_jump.hip`，进入 `/obj/AI_CLOTH/SOLVER`。工程内嵌节点定义。保留外部 NPZ 文件供上游读取，或将自己的 SOP 接入 IN_CLOTH 与 IN_BODY。人体拓扑和逐帧点位均来自同一个读取节点。用 `--frames 30` 缩短测试，或用 `--no-bake` 仅生成接线。已有文件不会被覆盖，可用 `--hip` 指定新路径。工程、官方数据和缓存仅在本机使用。
 
 ## Solver 0.2 本地构建与使用
 
@@ -496,7 +504,7 @@ hython tests/check_solver.py
 hython tests/check_solver.py --gpu
 ```
 
-1. 加载 `build/AI_Cloth_Solver_0_2.hda`，创建 `aic::cloth_solver::0.2`。未继承环境变量时，在 Runtime 中手动指定 GPU Python 和 `scripts/simulate.py`。Check Backend 会启动一次短接触模拟。
+1. 加载 `build/node-houdini_Solver_0_2.hda`，创建 `aic::cloth_solver::0.2`。未继承环境变量时，在 Runtime 中手动指定 GPU Python 和 `scripts/simulate.py`。Check Backend 会启动一次短接触模拟。
 2. 输入口 1 接布料，口 2 可选接闭合碰撞体。保持相同空间、米制、Y 轴向上、固定点序和拓扑。使用已解包的三角面或凸四边形，初始布料不得穿插或自交。
 3. 布料首帧读取 P、可选的 rest、v 和整型点属性 component_id。默认使用初始点位、零初速和自动连通片编号。固定点放进 pin 点组，按整帧目标线性插值，组成员须固定。未固定点只取初始状态。
 4. 设置首尾帧和子步数。每个子步时长为 1 / (场景帧率 × 子步数)。碰撞体默认在整帧间线性插值，开启 Sample Collider at Every Substep 可读取真实子步动画。每帧 10 个子步、30 fps 对应每秒 300 步。
@@ -516,7 +524,7 @@ hython scripts/build_contact_repair.py
 hython tests/check_contact_repair.py
 ```
 
-1. 加载 `build/AI_Cloth_Contact_Repair_Bilingual_0_1.hda`，创建 `aic::cloth_contact_repair_bilingual::0.1`。输入 1 接解算后的布料，输入 2 接最终需要避让的闭合人体。若最终用原始人体渲染，请用原始人体检查。两路均需米制、点序和拓扑固定。支持三角面和凸四边形。
+1. 加载 `build/node-houdini_Contact_Repair_Bilingual_0_1.hda`，创建 `aic::cloth_contact_repair_bilingual::0.1`。输入 1 接解算后的布料，输入 2 接最终需要避让的闭合人体。若最终用原始人体渲染，请用原始人体检查。两路均需米制、点序和拓扑固定。支持三角面和凸四边形。
 2. 设置帧范围和每帧采样数，点击 **烘焙修复**。默认每帧 1 次，接触偏移 0.55 毫米，单点位移上限 12 毫米。偏移是局部探测点的投射目标，不能保证整张网格都达到该间距。可用浮点属性作为点遮罩，0 至 1 按比例限制最大位移。`pin`、`attach` 点组始终锁定。
 3. **按首帧相对位置分离衣层** 按网格连通片区分衣层。两片发生相交时，仅在首个采样的三角面提供明确侧向时尝试分离。首帧应摆放正确。**松弛自交褶皱** 会在同一连通片的自交区域尝试局部平滑，可能改变细褶。对独立缝片可先关闭分层或保护缝边。
 4. **接触显示** 可切换输入、修复、位移热图或残留相交。点击 **问题汇总** 查看修复前后有问题的采样数，使用 **上一个问题** 和 **下一个问题** 定位残留。面组 `contact_body` 为红色人体相交，`contact_self` 为紫色布料自交，`contact_layers` 为橙色层间相交子集，`contact_pinched` 为粉红色，表示对应的人体面同时涉及人体自身相交。点属性 `contact_move_mm` 记录位移长度。
@@ -525,7 +533,7 @@ hython tests/check_contact_repair.py
 
 ## 检查和修复
 
-1. 运行 `hython scripts/build_inspect.py`，加载 `build/AI_Cloth_Inspect_0_1.hda`，创建 `aic::cloth_inspect::0.1`。使用 Repair 的 CPU 环境和 `scripts/scan_contacts.py`。
+1. 运行 `hython scripts/build_inspect.py`，加载 `build/node-houdini_Inspect_0_1.hda`，创建 `aic::cloth_inspect::0.1`。使用 Repair 的 CPU 环境和 `scripts/scan_contacts.py`。
 2. Solver 输出 1 和 2 分别接 Repair 的布料和闭合碰撞体输入。并联一个 Inspect 检查原始结果，再用另一个 Inspect 接 Repair 输出 1 和 Solver 输出 2 检查修复结果。各节点使用相同的帧范围，两个 Inspect 与 Repair 的采样时间保持一致。
 3. 先烘焙 Solver，扫描修复前的分支，再烘焙并验证 Repair，最后扫描修复后的分支。输入改变后重新扫描。Inspect 只在已采样时刻显示结果，开启热图会覆盖输出颜色，点位保持原样。
 4. 红色表示穿入或所属三角面与碰撞体相交，紫色表示自交，黄色表示接近碰撞体。可用面组 `inspect_body` 和 `inspect_self` 选面，用点属性 `inspect_gap_mm` 查看有符号距离。点未穿入也可能出现面相交。无报错只覆盖已检查的采样。

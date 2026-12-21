@@ -12,7 +12,7 @@ assert not hou.isUIAvailable()
 lib = (
     Path(sys.argv[1])
     if len(sys.argv) > 1
-    else root / "build/AI_Cloth_Contact_Repair_Bilingual_0_1.hda"
+    else root / "build/node-houdini_Contact_Repair_Bilingual_0_1.hda"
 )
 hou.hda.installFile(lib.resolve().as_posix())
 hou.setFps(30)
