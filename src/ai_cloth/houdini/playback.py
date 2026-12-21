@@ -27,7 +27,7 @@ def playback(n):
         m.check_all(asset, header, None)
     inputs = n.inputs()
     raw = m.check_current(
-        asset, header, i, geo, inputs[1].geometry(), [s.geometry() for s in inputs[2:4]]
+        asset, header, i, geo, inputs[3].geometry(), [s.geometry() for s in inputs[2:4]]
     )
     fixed, speed, meta = m.checked_output(bank, header, i)
     mask, pre, post = meta.T

@@ -66,7 +66,7 @@ def reference_data(g, name):
     return rest, allow
 
 
-def sample(node, times, settings, progress):
+def sample(node, times, settings, progress, cloth_callback=None):
     topology_nodes = [node.node("INDEX_CLOTH"), node.node("INDEX_BODY")]
     clips = [[], []]
     top = []
@@ -75,6 +75,8 @@ def sample(node, times, settings, progress):
             g = source.geometryAtFrame(float(t))
             ids = topology(g, t, j + 1)
             x = buf(g).copy()
+            if j == 0 and cloth_callback is not None:
+                cloth_callback(g)
             if not i and not j:
                 rest, allow = reference_data(g, settings["weight"])
             if not i:
