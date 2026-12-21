@@ -17,6 +17,8 @@
 *.hiplc
 *.hipnc
 *.hda
+!/hda/AI_Cloth_*.hda
+!/hda/package/AI_Cloth.hda
 *.hdalc
 *.hdanc
 *.otl

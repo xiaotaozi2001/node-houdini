@@ -17,6 +17,14 @@ Houdini 22 的实验性布料工具。各 SOP 均可独立使用，无需运行 
 - **Contact Repair 0.8** 可单独构建，在已有返修结果上收缩层内相交线，并可参考首个采样分开紧贴的表面。
 - **Contact Repair 0.1** 对已解算的布料做局部几何修复，分别标记人体接触、衣层交叉和衣片内部自交，保护固定点与人体附着点。该节点单独构建。
 
+## 直接使用预构建 HDA
+
+在 Houdini 22 的 **Install Asset Library** 中按需加载 [hda 目录](hda/) 下的库。下文构建命令使用的 `build/` 是本地输出目录，已有同名 HDA 时可以跳过相应构建步骤。
+
+- 多层解算选 [Materials M2](hda/AI_Cloth_Materials_M2.hda)，含 Solver 0.7。原衣回传可用 [Deform 0.2](hda/AI_Cloth_Deform_0_2.hda)，检查和返修可用 [Review M3](hda/AI_Cloth_Review_M3.hda)。
+- 外部解算需要另配 NeDO、权重及 Python 环境。将 `AI_CLOTH_ROOT` 指向仓库根目录，`AI_CLOTH_GPU_PYTHON` 指向 GPU 环境的 Python。旧版 CPU Repair 使用 `AI_CLOTH_PYTHON`。
+- [安装版库](hda/package/AI_Cloth.hda) 含 Solver 0.8，依赖完整安装包的脚本和清单。可按下文构建安装包，已有预构建库时直接运行 `hython scripts/build_distribution.py build/release/AI_Cloth_0.4.1 --assets hda`。构建器会重新组装安装版库。
+
 ## Houdini 22 安装包
 
 在 Windows 上把完整 ZIP 解压到独立目录。打开 Houdini 22 的命令行工具，进入含 `manifest.json` 的目录。示例在本机生成，使用未占用的 HIP 名称。安装命令只写当前用户 Houdini 的 packages 目录。若使用自定义偏好目录，每次执行管理命令都要传入相同的 `--packages 目录`。
@@ -102,7 +110,7 @@ hython scripts/build_review.py --folds build/package_sources/AI_Cloth_Folds_0_7.
 hython scripts/build_distribution.py build/release/AI_Cloth_0.4.1 --assets build/package_sources
 ```
 
-本地包只选用材质、衣物、返修、准备及回传节点所需定义。Solver 0.8 从当前源码单独构建。不要将本地 HIP、HDA、安装包、机器配置、外部依赖或测试日志提交到公开仓库。
+本地包只选用材质、衣物、返修、准备及回传节点所需定义。Solver 0.8 从当前源码单独构建。公开仓库仅收录经过审核的 HDA。请勿提交本地 HIP、安装包、机器配置、外部依赖或测试日志。
 
 ## 简体中文与 English
 
